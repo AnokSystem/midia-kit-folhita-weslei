@@ -9,6 +9,11 @@ export default defineConfig(({ mode }) => ({
     host: "::",
     port: 8080,
   },
+  preview: {
+    port: 8090,       // Porta que você quer expor
+    host: true,        // Permite acesso externo
+    allowedHosts: ["*"], // Libera todos os domínios
+  },
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {
     alias: {
